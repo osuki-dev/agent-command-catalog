@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "agent": "copilot",
-  "version": "1.0.114",
+  "version": "1.0.117",
   "source": {
     "kind": "current-official-docs",
     "url": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference.md",
     "revision": null,
-    "sha256": "6503a7b15f729665b072df3cd343d4b2b76f3ebd757b791dd4edc76e652cdd8c"
+    "sha256": "d4ab4d4858d4cb120ae3b0070f43aa35208c210902e0040c2e1611b9f39aebb9"
   },
   "commands": [
     {
