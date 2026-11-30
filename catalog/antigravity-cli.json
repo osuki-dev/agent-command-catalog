@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "agent": "antigravity-cli",
-  "version": "1.5.15",
+  "version": "1.5.20",
   "source": {
     "kind": "current-official-docs",
     "url": "https://antigravity.google/docs/cli/reference.md",

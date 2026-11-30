@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "agent": "fx",
-  "version": "0.0.17",
+  "version": "0.0.18",
   "source": {
     "kind": "current-official-docs",
     "url": "https://fx.sh/docs/using-fx/slash-commands.md",
     "revision": null,
-    "sha256": "ed2816e17e07609b001480285e98bdf9e05fed0e7e1471a0f1ec695bb1d88ff4"
+    "sha256": "981122e9b602c4452a69fc6ac47061330773d8ebb14e5767e0be227bf89aed99"
   },
   "commands": [
     {
@@ -284,6 +284,14 @@
     {
       "name": "/trace",
       "description": "Create and copy a private diagnostic trace.",
+      "aliases": [],
+      "argsHint": null,
+      "category": "Tools and local data",
+      "availability": "unknown"
+    },
+    {
+      "name": "/trust",
+      "description": "Trust this folder's .mcp.json servers, including ones added later. See MCP.",
       "aliases": [],
       "argsHint": null,
       "category": "Tools and local data",

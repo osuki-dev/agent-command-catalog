@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "agent": "qwen",
-  "version": "0.28.4",
+  "version": "0.29.1",
   "source": {
     "kind": "current-official-docs",
     "url": "https://raw.githubusercontent.com/QwenLM/qwen-code/main/docs/users/features/commands.md",

@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "agent": "codex-cli",
-  "version": "0.171.0",
+  "version": "0.172.0",
   "source": {
     "kind": "tagged-source",
-    "url": "https://raw.githubusercontent.com/openai/codex/rust-v0.171.0/codex-rs/tui/src/slash_command.rs",
-    "revision": "rust-v0.171.0",
+    "url": "https://raw.githubusercontent.com/openai/codex/rust-v0.172.0/codex-rs/tui/src/slash_command.rs",
+    "revision": "rust-v0.172.0",
     "sha256": "98f0dfa124c8e985c80797eefb65787ff27018063e5eae87e93c31fffddc4529"
   },
   "commands": [

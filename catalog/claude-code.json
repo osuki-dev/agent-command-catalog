@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "agent": "claude-code",
-  "version": "2.1.330",
+  "version": "2.1.332",
   "source": {
     "kind": "current-official-docs",
     "url": "https://code.claude.com/docs/en/commands.md",
     "revision": null,
-    "sha256": "84fa61392cb502686965437149b620c319a7d026a37581ffde4ad4099b2d3a45"
+    "sha256": "1409d031e16f0d509d2ad87c98304b1f8a9faf4f9e8f4942025d42c4e956a730"
   },
   "commands": [
     {
@@ -35,7 +35,7 @@
     },
     {
       "name": "/artifact-capabilities",
-      "description": "Skill. Load the reference for the runtime capabilities a published artifact can use, such as calling your connectors or offering a file download, including which ones your account has. Claude normally loads it on its own before building a page that uses one. Available where artifacts are",
+      "description": "Skill. Load the reference for the runtime capabilities a published artifact can use, such as calling your connectors or offering a file download, including which ones your account has. Requires artifacts",
       "aliases": [],
       "argsHint": null,
       "category": "Built-in",
@@ -83,10 +83,8 @@
     },
     {
       "name": "/background",
-      "description": "Detach the current session to run as a background agent and free this terminal. Pass a prompt to send one more instruction before detaching. Monitor the session with claude agents. To copy the conversation into a new background session while this one keeps running, use /fork. Alias: /bg",
-      "aliases": [
-        "/bg"
-      ],
+      "description": "Detach the current session to run as a background agent and free this terminal. Pass a prompt to send one more instruction before detaching. Monitor the session with claude agents. To copy the conversation into a new background session while this one keeps running, use /fork. While a /ship or /stewa",
+      "aliases": [],
       "argsHint": "[prompt]",
       "category": "Built-in",
       "availability": "unknown"
@@ -144,6 +142,14 @@
       "description": "Skill. Load Claude API and Managed Agents reference material for your project's language. Also activates automatically when your code imports anthropic or @anthropic-ai/sdk. For what each subcommand does and the version it requires, see Work on Claude API projects",
       "aliases": [],
       "argsHint": "[subcommand]",
+      "category": "Built-in",
+      "availability": "conditional"
+    },
+    {
+      "name": "/claude-approvals",
+      "description": "Skill. Edit, explain, or tune a Claude Approvals policy file or classifier. Requires Claude Code v2.1.331 or later and feature-flag fetching",
+      "aliases": [],
+      "argsHint": "[what to change or explain]",
       "category": "Built-in",
       "availability": "conditional"
     },
@@ -255,7 +261,7 @@
     },
     {
       "name": "/design-login",
-      "description": "Authorize design-system access for /design-sync with your claude.ai account. Sign in with /design-login whenever /design-sync or /design consent tells you to. This sign-in is for the standalone Claude Design site at claude.ai/design, which closes by December 14, 2026; see Migrate from standalone Cla",
+      "description": "Authorize design-system access for /design-sync with your claude.ai account. Sign in with /design-login whenever /design-sync or /design consent tells you to. This sign-in is for the standalone Claude Design site at claude.ai/design, which closes by December 14, 2026; see Move from standalone Claude",
       "aliases": [],
       "argsHint": null,
       "category": "Built-in",
@@ -263,11 +269,11 @@
     },
     {
       "name": "/design-sync",
-      "description": "Skill. Convert your repo's React design system and upload it to Claude Design, so designs it produces use your real components. Optionally name the design system, for example /design-sync Acme DS. A first-time sync verifies every component and can take a few hours on a large repo. Available on the A",
+      "description": "Skill. Publish your repo's React design system to claude.ai as a Design System artifact. Optionally name the design system, for example /design-sync Acme DS. Publishing an artifact requires Claude Code v2.1.329 or later and a session that meets the requirements. Otherwise, the sync stops or uploads",
       "aliases": [],
       "argsHint": "[hint]",
       "category": "Built-in",
-      "availability": "unknown"
+      "availability": "conditional"
     },
     {
       "name": "/desktop",
@@ -519,6 +525,14 @@
       "availability": "unknown"
     },
     {
+      "name": "/motion",
+      "description": "Skill. Make a new animation from your brief as a Claude Motion artifact, for example /motion an explainer of how our deploy pipeline works. Available in local sessions in the Desktop app and in Anthropic-hosted cloud sessions, not in the terminal or IDE extensions. Requires Claude Code v2.1.323 or l",
+      "aliases": [],
+      "argsHint": "[brief]",
+      "category": "Built-in",
+      "availability": "conditional"
+    },
+    {
       "name": "/output-style",
       "description": "List output styles or switch to one, for example /output-style concise. See Change your output style. Requires Claude Code v2.1.269 or later",
       "aliases": [],
@@ -576,7 +590,7 @@
     },
     {
       "name": "/privacy-settings",
-      "description": "View and update your privacy settings. Only available for Pro, Max, and Ultra plan subscribers",
+      "description": "View and update your privacy settings or get a link to them on claude.ai. Only available for Pro, Max, and Ultra plan subscribers",
       "aliases": [],
       "argsHint": null,
       "category": "Built-in",
@@ -763,6 +777,14 @@
       "availability": "unknown"
     },
     {
+      "name": "/ship",
+      "description": "Skill. Commit and push your work where /ship can, open a GitHub pull request for your branch if it has none, then review the change. Claude then watches the pull request in this session and pushes fixes for review feedback and failing checks. /ship stop ends the watch. See Get a pull request ready w",
+      "aliases": [],
+      "argsHint": "[level] [pr] [+bot]",
+      "category": "Built-in",
+      "availability": "unknown"
+    },
+    {
       "name": "/simplify",
       "description": "Skill. Review the changed code for cleanup opportunities and apply the fixes. Four review agents run in parallel, covering reuse of existing helpers, simplification, efficiency, and whether the change is at the right level of abstraction. The review doesn't look for correctness bugs. Use /code-revie",
       "aliases": [],
@@ -817,6 +839,16 @@
       "description": "Configure Claude Code's status line. Describe what you want, or run without arguments to auto-configure from your shell prompt",
       "aliases": [],
       "argsHint": null,
+      "category": "Built-in",
+      "availability": "unknown"
+    },
+    {
+      "name": "/steward",
+      "description": "Skill. Watch your open GitHub pull request in this session and push fixes for review feedback and failing checks, without the review that /ship runs first. /steward stop ends the watch. See Watch without a review using /steward. If the command is missing, see Troubleshooting. Alias: /ship:steward",
+      "aliases": [
+        "/ship"
+      ],
+      "argsHint": "[pr] [+bot]",
       "category": "Built-in",
       "availability": "unknown"
     },
@@ -955,6 +987,14 @@
       "argsHint": null,
       "category": "Built-in",
       "availability": "unknown"
+    },
+    {
+      "name": "/whiteboard",
+      "description": "Skill. Make a new whiteboard from your brief as a Claude Whiteboards artifact, for example /whiteboard a service map of the checkout flow. Requires Claude Code v2.1.323 or later, a session where artifacts are available, and an account where the Whiteboards template is available. When your organizati",
+      "aliases": [],
+      "argsHint": "[brief]",
+      "category": "Built-in",
+      "availability": "conditional"
     },
     {
       "name": "/workflow-authoring",
