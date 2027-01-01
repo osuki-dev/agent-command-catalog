@@ -24,7 +24,7 @@ const catalogs = [
   { id: "droid", label: "Factory Droid", data: droid, mark: "D" },
   { id: "kilo", label: "Kilo CLI", data: kilo, mark: "K" },
   { id: "qwen", label: "Qwen Code", data: qwen, mark: "W" },
-  { id: "cursor", label: "Cursor CLI", data: cursor, mark: "C" },
+  { id: "cursor", label: "Grok Build", data: cursor, mark: "GB" },
   { id: "antigravity-cli", label: "Antigravity CLI", data: antigravity, mark: "A" },
   { id: "fx", label: "fx", data: fx, mark: "F" },
 ] as const;
