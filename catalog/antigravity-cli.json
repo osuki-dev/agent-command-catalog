@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "agent": "antigravity-cli",
-  "version": "1.5.15",
+  "version": "1.6.7",
   "source": {
     "kind": "current-official-docs",
     "url": "https://antigravity.google/docs/cli/reference.md",
     "revision": null,
-    "sha256": "44917daf22a9d864d051f5bb4b9fef474ea8d6d76375ca98c69ddda7898612a5"
+    "sha256": "d7419bec9fa2f6ae3ba19dde2b5bc5ab673c0d09515c62fd919ab43ed3cd437a"
   },
   "commands": [
     {
@@ -22,7 +22,7 @@
       "description": "Open the Agent Manager panel to switch custom agents and monitor background subagents.",
       "aliases": [],
       "argsHint": null,
-      "category": "Tools & Tasks",
+      "category": "Tools and tasks",
       "availability": "unknown"
     },
     {
@@ -30,7 +30,7 @@
       "description": "Load the customization reference so the agent can create, fix, or explain rules, skills, plugins, hooks, and MCP servers.",
       "aliases": [],
       "argsHint": "[request]",
-      "category": "Tools & Tasks",
+      "category": "Tools and tasks",
       "availability": "unknown"
     },
     {
@@ -46,7 +46,7 @@
       "description": "Open the Artifact Review panel.",
       "aliases": [],
       "argsHint": null,
-      "category": "Tools & Tasks",
+      "category": "Tools and tasks",
       "availability": "unknown"
     },
     {
@@ -62,7 +62,7 @@
       "description": "Delegate web browsing, UI verification, and in-browser debugging to the browser subagent.",
       "aliases": [],
       "argsHint": "<task>",
-      "category": "Tools & Tasks",
+      "category": "Tools and tasks",
       "availability": "unknown"
     },
     {
@@ -92,19 +92,8 @@
       "availability": "unknown"
     },
     {
-      "name": "/codesearch",
-      "description": "Open the interactive Code Search panel to search code across the workspace.",
-      "aliases": [
-        "/cs",
-        "/search"
-      ],
-      "argsHint": "<query>",
-      "category": "Utilities",
-      "availability": "unknown"
-    },
-    {
       "name": "/compact",
-      "description": "Summarize the conversation so far into a compaction checkpoint to free up context, and optionally continue with .",
+      "description": "Summarize the conversation into a compaction checkpoint to free context, and optionally continue with .",
       "aliases": [],
       "argsHint": "[message]",
       "category": "Conversations",
@@ -137,6 +126,14 @@
       "availability": "unknown"
     },
     {
+      "name": "/credentials",
+      "description": "/creds",
+      "aliases": [],
+      "argsHint": "[list",
+      "category": "delete <credential-id>]`**",
+      "availability": "unknown"
+    },
+    {
       "name": "/credits",
       "description": "View remaining AI credits and purchase links.",
       "aliases": [],
@@ -145,8 +142,16 @@
       "availability": "unknown"
     },
     {
+      "name": "/detach",
+      "description": "Detach from the shared local CLI server, leaving active sessions running in the background.",
+      "aliases": [],
+      "argsHint": null,
+      "category": "Core",
+      "availability": "unknown"
+    },
+    {
       "name": "/diff",
-      "description": "Open the interactive diff viewer to view changes, turns, and commits.",
+      "description": "Open the interactive diff viewer to inspect changes, turns, and commits.",
       "aliases": [],
       "argsHint": null,
       "category": "Utilities",
@@ -180,11 +185,11 @@
     },
     {
       "name": "/fork",
-      "description": "Clone the current conversation thread into a new parallel session.",
+      "description": "Branch the active conversation into a parallel session, optionally in another project.",
       "aliases": [
         "/branch"
       ],
-      "argsHint": null,
+      "argsHint": "[project_id]",
       "category": "Conversations",
       "availability": "unknown"
     },
@@ -214,10 +219,10 @@
     },
     {
       "name": "/hooks",
-      "description": "Browse active pre-flight/post-format script hooks.",
+      "description": "Browse active pre-flight and post-format script hooks.",
       "aliases": [],
       "argsHint": null,
-      "category": "Tools & Tasks",
+      "category": "Tools and tasks",
       "availability": "unknown"
     },
     {
@@ -233,7 +238,7 @@
       "description": "Capture session corrections as persistent rules or skills through a reviewable proposal.",
       "aliases": [],
       "argsHint": "[instruction]",
-      "category": "Tools & Tasks",
+      "category": "Tools and tasks",
       "availability": "unknown"
     },
     {
@@ -249,12 +254,20 @@
       "description": "Open the Model Context Protocol (MCP) server manager.",
       "aliases": [],
       "argsHint": null,
-      "category": "Tools & Tasks",
+      "category": "Tools and tasks",
+      "availability": "unknown"
+    },
+    {
+      "name": "/migrate-agent-settings",
+      "description": "Discover and migrate MCP servers, skills, slash commands, subagents, and instruction files from Claude Code, Codex, Cursor, and Gemini CLI into one Antigravity plugin.",
+      "aliases": [],
+      "argsHint": null,
+      "category": "Configurations",
       "availability": "unknown"
     },
     {
       "name": "/model",
-      "description": "Choose your preferred reasoning model (persists across sessions). To run a single prompt on another model without changing your default, use /model .",
+      "description": "Choose your preferred reasoning model (persists across sessions). Use /model to run one prompt on another model without changing your default.",
       "aliases": [],
       "argsHint": null,
       "category": "Configurations",
@@ -262,7 +275,7 @@
     },
     {
       "name": "/open",
-      "description": "Force the path to open inside your default system editor.",
+      "description": "Open the specified path in your default system editor.",
       "aliases": [],
       "argsHint": "<path>",
       "category": "Utilities",
@@ -291,7 +304,15 @@
         "/plugins"
       ],
       "argsHint": null,
-      "category": "Tools & Tasks",
+      "category": "Tools and tasks",
+      "availability": "unknown"
+    },
+    {
+      "name": "/projects",
+      "description": "Create and edit local projects, or cloud projects during Remote Agents sessions.",
+      "aliases": [],
+      "argsHint": null,
+      "category": "Conversations",
       "availability": "unknown"
     },
     {
@@ -304,7 +325,7 @@
     },
     {
       "name": "/rename",
-      "description": "Rename the current session thread.",
+      "description": "Rename the active session thread.",
       "aliases": [],
       "argsHint": "<name>",
       "category": "Conversations",
@@ -323,7 +344,7 @@
     },
     {
       "name": "/rewind",
-      "description": "Roll back your conversation history to a previous message.",
+      "description": "Roll back conversation history to a previous message.",
       "aliases": [
         "/undo"
       ],
@@ -336,7 +357,7 @@
       "description": "Set a one-shot timer or recurring cron schedule that wakes the agent with an instruction.",
       "aliases": [],
       "argsHint": "<when> <task>",
-      "category": "Tools & Tasks",
+      "category": "Tools and tasks",
       "availability": "unknown"
     },
     {
@@ -344,7 +365,7 @@
       "description": "Browse loaded local and global Agent Skills. Run /skills reload to reload skills from disk.",
       "aliases": [],
       "argsHint": null,
-      "category": "Tools & Tasks",
+      "category": "Tools and tasks",
       "availability": "unknown"
     },
     {
@@ -368,7 +389,7 @@
       "description": "Open the Task Manager panel to monitor background shell execution logs.",
       "aliases": [],
       "argsHint": null,
-      "category": "Tools & Tasks",
+      "category": "Tools and tasks",
       "availability": "unknown"
     },
     {
@@ -378,6 +399,22 @@
       "argsHint": "<task>",
       "category": "Reasoning",
       "availability": "conditional"
+    },
+    {
+      "name": "/theme",
+      "description": "Open the interactive Color Scheme picker, switch to a named scheme, or run import, new, and delete for custom color themes.",
+      "aliases": [],
+      "argsHint": "[scheme]",
+      "category": "Configurations",
+      "availability": "unknown"
+    },
+    {
+      "name": "/thinking",
+      "description": "—",
+      "aliases": [],
+      "argsHint": "[on",
+      "category": "off]`**",
+      "availability": "unknown"
     },
     {
       "name": "/title",

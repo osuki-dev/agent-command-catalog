@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
   "agent": "fx",
-  "version": "0.0.17",
+  "version": "0.0.21",
   "source": {
     "kind": "current-official-docs",
     "url": "https://fx.sh/docs/using-fx/slash-commands.md",
     "revision": null,
-    "sha256": "ed2816e17e07609b001480285e98bdf9e05fed0e7e1471a0f1ec695bb1d88ff4"
+    "sha256": "ffaee7bfc5aefda3cee4016ffc54cb7e1fb54c2c96c0429e3752f9a424e0f494"
   },
   "commands": [
     {
       "name": "/agents",
-      "description": "List the open agents and switch to one.",
+      "description": "List open agents and switch to one.",
       "aliases": [],
       "argsHint": null,
       "category": "Sessions and shell",
@@ -37,7 +37,7 @@
     },
     {
       "name": "/close",
-      "description": "Close the instance on screen. Closing the last one exits fx.",
+      "description": "Close the current instance. Closing the last one exits fx.",
       "aliases": [],
       "argsHint": null,
       "category": "Sessions and shell",
@@ -53,15 +53,15 @@
     },
     {
       "name": "/copy",
-      "description": "Copy the latest assistant response.",
+      "description": "Copy the latest assistant response (all or no argument) or a named target from recent replies.",
       "aliases": [],
-      "argsHint": null,
+      "argsHint": "[all|target]",
       "category": "Tools and local data",
       "availability": "unknown"
     },
     {
       "name": "/credits",
-      "description": "Show the AI Gateway credit balance. /balance is an alias.",
+      "description": "Show the AI Gateway credit balance and active Token Pass credit. /balance is an alias.",
       "aliases": [
         "/balance"
       ],
@@ -79,7 +79,7 @@
     },
     {
       "name": "/fast",
-      "description": "Toggle Fast mode, or turn it on or off. Turning it on needs a model that supports it.",
+      "description": "Toggle Fast mode, or turn it on or off on models that support it.",
       "aliases": [],
       "argsHint": "[on|off]",
       "category": "Account, model, and runtime",
@@ -95,7 +95,7 @@
     },
     {
       "name": "/fork",
-      "description": "Start a new conversation from before a chosen prompt, with that prompt in the composer to edit. See Fork a conversation.",
+      "description": "Start a new conversation from the current finished turn as it is, or from before a chosen prompt (loading that prompt in the composer to edit). See fork a conversation.",
       "aliases": [],
       "argsHint": null,
       "category": "Sessions and shell",
@@ -115,7 +115,7 @@
       "aliases": [
         "/img"
       ],
-      "argsHint": "<path>",
+      "argsHint": "image-path",
       "category": "Tools and local data",
       "availability": "unknown"
     },
@@ -129,7 +129,7 @@
     },
     {
       "name": "/launch",
-      "description": "Start another fx instance, optionally in an agent profile, and show it.",
+      "description": "Start another fx instance, optionally in an agent profile, and switch to it.",
       "aliases": [],
       "argsHint": "[profile]",
       "category": "Sessions and shell",
@@ -145,15 +145,15 @@
     },
     {
       "name": "/logout",
-      "description": "Sign out of the active or named provider.",
+      "description": "Sign out of the active or named provider. With google, --disconnect also revokes fx's access on your Google Account.",
       "aliases": [],
-      "argsHint": "[vercel|codex|grok]",
+      "argsHint": "[vercel|google|codex|grok] [--disconnect]",
       "category": "Account, model, and runtime",
       "availability": "unknown"
     },
     {
       "name": "/mcp",
-      "description": "Connect and manage MCP servers. See Interactive MCP commands.",
+      "description": "Connect and manage MCP servers. See interactive MCP commands.",
       "aliases": [],
       "argsHint": "[command]",
       "category": "Tools and local data",
@@ -161,11 +161,11 @@
     },
     {
       "name": "/model",
-      "description": "Choose a model and reasoning effort, or pass a model ID or search term.",
+      "description": "Choose a model, reasoning effort, and speed, or pass a model ID or query with optional inline effort and speed (such as /model openai/gpt-6-astra xhigh ultrafast; speed is normal, fast, or ultrafast when supported).",
       "aliases": [],
-      "argsHint": "[id-or-query]",
+      "argsHint": "[id-or-query] [effort] [speed]",
       "category": "Account, model, and runtime",
-      "availability": "unknown"
+      "availability": "conditional"
     },
     {
       "name": "/paste",
@@ -177,7 +177,7 @@
     },
     {
       "name": "/permissions",
-      "description": "Show the permission mode, rules, and session grants in a panel, or change the mode. reset switches back to ask and clears the session grants.",
+      "description": "Show the permission mode, rules, and session grants in a panel, or change the mode. reset returns to ask and clears session grants.",
       "aliases": [],
       "argsHint": "[ask|auto|full-access|reset]",
       "category": "Account, model, and runtime",
@@ -185,7 +185,7 @@
     },
     {
       "name": "/provider",
-      "description": "Choose a provider and how to connect to it. /setup still opens it with a warning until fx 0.0.18.",
+      "description": "Choose a provider and how to connect, such as /provider google or /provider google api-key. Custom connections from ~/.fx/settings.json appear after built-in providers; selecting one switches and saves right away (picking the first declared model if none is saved), or keeps the current provider with",
       "aliases": [],
       "argsHint": null,
       "category": "Account, model, and runtime",
@@ -203,9 +203,9 @@
     },
     {
       "name": "/rename",
-      "description": "Rename the current conversation.",
+      "description": "Rename the current conversation. Without a title, fx generates one from its newest messages.",
       "aliases": [],
-      "argsHint": "<title>",
+      "argsHint": "[title]",
       "category": "Sessions and shell",
       "availability": "unknown"
     },
@@ -227,9 +227,9 @@
     },
     {
       "name": "/settings",
-      "description": "Open settings. With startup-scrollback, turn the startupscrollback setting on or off, or toggle it.",
+      "description": "Open settings. Takes no arguments (the old startup-scrollback option was retired; passing any argument returns usage: /settings).",
       "aliases": [],
-      "argsHint": "[startup-scrollback [on|off]]",
+      "argsHint": null,
       "category": "Inspection and settings",
       "availability": "unknown"
     },
@@ -243,7 +243,7 @@
     },
     {
       "name": "/skills",
-      "description": "Browse and manage skills with show, install, create, remove, and path. add is an alias of install.",
+      "description": "Browse and manage skills with list, show, install, create, remove, and path. add is an alias of install.",
       "aliases": [],
       "argsHint": "[command]",
       "category": "Tools and local data",
@@ -275,9 +275,17 @@
     },
     {
       "name": "/statusline",
-      "description": "Choose which fields appear in the footer, or toggle the one you name.",
+      "description": "Choose which fields appear in the footer, or toggle the named field.",
       "aliases": [],
       "argsHint": "[context|session|workspace]",
+      "category": "Inspection and settings",
+      "availability": "unknown"
+    },
+    {
+      "name": "/theme",
+      "description": "Show the current theme and available choices, or switch to a theme and save it to ~/.fx/settings.json. See themes.",
+      "aliases": [],
+      "argsHint": "[name]",
       "category": "Inspection and settings",
       "availability": "unknown"
     },
@@ -290,8 +298,16 @@
       "availability": "unknown"
     },
     {
+      "name": "/trust",
+      "description": "Trust this folder's .mcp.json servers, including ones added later. See project configuration and trust.",
+      "aliases": [],
+      "argsHint": null,
+      "category": "Tools and local data",
+      "availability": "unknown"
+    },
+    {
       "name": "/ultrafast",
-      "description": "Enable, disable, or inspect the higher-priced Ultrafast request. With no argument, show status without changing it.",
+      "description": "Enable, disable, or inspect the higher-priced Ultrafast request. With no argument, shows status without changing it.",
       "aliases": [],
       "argsHint": "[on|off|status]",
       "category": "Account, model, and runtime",
@@ -307,7 +323,7 @@
     },
     {
       "name": "/usage",
-      "description": "Show your provider's usage and spend: AI Gateway reports, or your Codex or Grok plan usage.",
+      "description": "Show your provider's usage and spend: AI Gateway reports (including Token Pass when active), or your Google AI Ultra, Codex, or Grok plan usage.",
       "aliases": [],
       "argsHint": null,
       "category": "Inspection and settings",
@@ -323,9 +339,9 @@
     },
     {
       "name": "/workspace",
-      "description": "Manage saved additional directories. With no argument, open them in a list.",
+      "description": "Manage saved additional directories. With no argument, opens them in a list.",
       "aliases": [],
-      "argsHint": "[list|add <path>|remove <path>|clear]",
+      "argsHint": "[list|add dir-path|remove dir-path|clear]",
       "category": "Tools and local data",
       "availability": "unknown"
     }

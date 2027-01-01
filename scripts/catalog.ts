@@ -60,6 +60,26 @@ function markdownCells(line: string): string[] {
   return line.trim().replace(/^\|/, "").replace(/\|$/, "").split(/(?<!\\)\|/).map((part) => part.trim());
 }
 
+const ARGS_HINT_LIMIT = 120;
+
+/** Keep argsHint within the schema limit: a long choice list becomes
+ * `[subcommand]`; otherwise keep the leading option groups and elide the rest. */
+function compactArgsHint(argsHint: string | null): string | null {
+  if (!argsHint || argsHint.length <= ARGS_HINT_LIMIT) return argsHint;
+  if (/^\[[a-z0-9-]+(?:\|[a-z0-9-]+)+\]$/.test(argsHint)) return "[subcommand]";
+  const groups = argsHint.match(/\[[^\]]*\]/g);
+  if (groups) {
+    let kept = "";
+    for (const group of groups) {
+      const next = kept ? `${kept} ${group}` : group;
+      if (next.length + 2 > ARGS_HINT_LIMIT) break;
+      kept = next;
+    }
+    if (kept) return `${kept} …`;
+  }
+  return `${argsHint.slice(0, ARGS_HINT_LIMIT - 1).trimEnd()}…`;
+}
+
 function makeCommand(
   name: string,
   description: string,
@@ -72,7 +92,7 @@ function makeCommand(
     name,
     description: normalizeText(description),
     aliases: [...new Set(aliases)].sort(),
-    argsHint: argsHint && argsHint.length > 120 && /^\[[a-z0-9-]+(?:\|[a-z0-9-]+)+\]$/.test(argsHint) ? "[subcommand]" : argsHint,
+    argsHint: compactArgsHint(argsHint),
     category,
     availability,
   };
@@ -236,6 +256,38 @@ export function parseAntigravity(markdown: string): Command[] {
   return sorted(commands);
 }
 
+/** Cursor CLI is now Grok Build: cursor.com/docs redirects to Grok's "Modes and
+ * commands" page. Its two command tables put aliases in the command cell
+ * (`/quit` (alias `/exit`)) and may list two commands in one row. */
+export function parseGrok(markdown: string): Command[] {
+  const sections = new Set(["Core TUI commands", "Shell-provided commands"]);
+  const commands = new Map<string, Command>();
+  let category = "";
+  for (const line of markdown.split("\n")) {
+    const heading = line.match(/^## (.+)$/)?.[1]?.trim();
+    if (heading) {
+      category = sections.has(heading) ? heading : "";
+      continue;
+    }
+    if (!category || !line.startsWith("| `")) continue;
+    const [first, second] = markdownCells(line);
+    if (!first || !second) continue;
+    const description = normalizeText(second);
+    const aliases = [...(first.match(/\(alias\s+([^)]*)\)/i)?.[1] ?? "").matchAll(/`(\/[a-z][a-z0-9-]*)`/g)].map((match) => match[1]!);
+    const syntax = first.replace(/\(alias\s+[^)]*\)/i, "");
+    let index = 0;
+    for (const match of syntax.matchAll(/`(\/[a-z][a-z0-9-]*)([^`]*)`/g)) {
+      const name = match[1]!;
+      if (commands.has(name)) continue;
+      const argsHint = match[2]?.trim().replaceAll("\\|", "|") || null;
+      commands.set(name, makeCommand(name, description, category, index === 0 ? aliases : [], argsHint, "unknown"));
+      index += 1;
+    }
+  }
+  if (commands.size < 20) throw new Error("Too few Grok Build commands");
+  return sorted([...commands.values()]);
+}
+
 /** fx lists `Command | Description` tables per heading. Aliases appear either
  * beside the name (`/clear` / `/new`) or in prose ("`/exit` is an alias."). */
 export function parseFx(markdown: string): Command[] {
@@ -330,7 +382,7 @@ export async function collect(agent: Agent, version: string): Promise<Catalog> {
     droid: "https://docs.factory.ai/droid-cli/cli-reference.md",
     kilo: "https://raw.githubusercontent.com/Kilo-Org/kilocode/main/packages/kilo-docs/pages/code-with-ai/platforms/cli.md",
     qwen: "https://raw.githubusercontent.com/QwenLM/qwen-code/main/docs/users/features/commands.md",
-    cursor: "https://cursor.com/docs/cli/reference/slash-commands.md",
+    cursor: "https://docs.grok.com/build/modes-and-commands.md",
     "antigravity-cli": "https://antigravity.google/docs/cli/reference.md",
     fx: "https://fx.sh/docs/using-fx/slash-commands.md",
   };
@@ -354,9 +406,9 @@ export async function collect(agent: Agent, version: string): Promise<Catalog> {
               : agent === "droid" ? parseCommandTable(source, "### Slash commands", "### Git worktrees")
                 : agent === "kilo" ? parseCommandTable(source, "### Interactive Slash Commands", "### Importing Claude Code")
                   : agent === "qwen" ? parseCommandTable(source, "## 1. Slash Commands", "## 2. @ Commands")
-                    : agent === "antigravity-cli" ? parseAntigravity(source)
-                    : agent === "fx" ? parseFx(source)
-                    : parseCommandTable(source, "# Slash commands");
+                    : agent === "cursor" ? parseGrok(source)
+                      : agent === "antigravity-cli" ? parseAntigravity(source)
+                        : parseFx(source);
   const catalog: Catalog = {
     schemaVersion: 1,
     agent,

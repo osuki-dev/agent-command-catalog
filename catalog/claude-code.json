@@ -1,14 +1,22 @@
 {
   "schemaVersion": 1,
   "agent": "claude-code",
-  "version": "2.1.330",
+  "version": "2.1.358",
   "source": {
     "kind": "current-official-docs",
     "url": "https://code.claude.com/docs/en/commands.md",
     "revision": null,
-    "sha256": "84fa61392cb502686965437149b620c319a7d026a37581ffde4ad4099b2d3a45"
+    "sha256": "f4678db273bc94fcd34b3c1f172f1d1c21f96dc712483891141784f8fe8305d6"
   },
   "commands": [
+    {
+      "name": "/access",
+      "description": "Open a read-only list of the verification programs your account is in, such as the Cyber Verification Program. Requires a Claude subscription and Claude Code v2.1.334 or later",
+      "aliases": [],
+      "argsHint": null,
+      "category": "Built-in",
+      "availability": "conditional"
+    },
     {
       "name": "/add-dir",
       "description": "Add a working directory for file access. Type a partial path to see matching directory suggestions; press Tab to accept one. Most .claude/ configuration isn't discovered from the added directory. You can't add most network paths, such as \\\\server\\share. After a successful add, your DirectoryAdded ho",
@@ -19,7 +27,7 @@
     },
     {
       "name": "/advisor",
-      "description": "Enable or disable the advisor tool, which consults a second model for guidance at key moments during a task. Accepts fable, opus, sonnet, or a full model ID. fable requires Fable access. Without an argument, opens a picker. In a session without an interactive terminal, or over Remote Control, pass t",
+      "description": "The advisor is deprecated and turns off starting in January 2027. Enable or disable the advisor tool, which consults a second model for guidance at key moments during a task. Accepts fable, opus, sonnet, or a full model ID. fable requires Fable access",
       "aliases": [],
       "argsHint": "[model|off]",
       "category": "Built-in",
@@ -35,15 +43,15 @@
     },
     {
       "name": "/artifact-capabilities",
-      "description": "Skill. Load the reference for the runtime capabilities a published artifact can use, such as calling your connectors or offering a file download, including which ones your account has. Claude normally loads it on its own before building a page that uses one. Available where artifacts are",
+      "description": "Skill. Load the reference for the runtime capabilities a published artifact can use, such as calling your connectors or offering a file download, including which ones your account has. Offered in some sessions that have artifacts",
       "aliases": [],
       "argsHint": null,
       "category": "Built-in",
-      "availability": "conditional"
+      "availability": "unknown"
     },
     {
       "name": "/artifact-diagramming",
-      "description": "Skill. Load diagramming guidance for Claude to follow in artifacts: when a diagram helps, what to draw, and how to write inline SVG that stays legible in light and dark themes. Requires Claude Code v2.1.221 or later",
+      "description": "Skill. Load diagramming guidance for Claude to follow in artifacts: when a diagram helps, what to draw, and how to write inline SVG that stays legible in light and dark themes. Offered in some sessions that have artifacts. Requires Claude Code v2.1.221 or later",
       "aliases": [],
       "argsHint": null,
       "category": "Built-in",
@@ -83,10 +91,8 @@
     },
     {
       "name": "/background",
-      "description": "Detach the current session to run as a background agent and free this terminal. Pass a prompt to send one more instruction before detaching. Monitor the session with claude agents. To copy the conversation into a new background session while this one keeps running, use /fork. Alias: /bg",
-      "aliases": [
-        "/bg"
-      ],
+      "description": "Detach the current session to run as a background agent and free this terminal. Pass a prompt to send one more instruction before detaching. Monitor the session with claude agents. To copy the conversation into a new background session while this one keeps running, use /fork. While a /ship or /stewa",
+      "aliases": [],
       "argsHint": "[prompt]",
       "category": "Built-in",
       "availability": "unknown"
@@ -100,6 +106,14 @@
       "availability": "unknown"
     },
     {
+      "name": "/big-bets",
+      "description": "Start a cloud session to find the work that could make or save you the most money. Rolling out gradually, so check whether your / menu lists it. Requires Claude Code v2.1.354 or later",
+      "aliases": [],
+      "argsHint": "[area or idea]",
+      "category": "Built-in",
+      "availability": "conditional"
+    },
+    {
       "name": "/branch",
       "description": "Create a branch of the current conversation at this point, so you can try a different direction without losing the conversation as it stands. Switches you into the branch and preserves the original, which you can return to with /resume. To run a copy as a separate background session instead of switc",
       "aliases": [],
@@ -109,11 +123,19 @@
     },
     {
       "name": "/btw",
-      "description": "Ask a side question about the current session without adding to the conversation. If you run /btw without a question, Claude Code shows your most recent side question so you can browse earlier answers; if you haven't asked one yet, Claude Code prints a usage line",
+      "description": "Ask a side question about the current session without adding to the conversation",
       "aliases": [],
       "argsHint": "[question]",
       "category": "Built-in",
       "availability": "unknown"
+    },
+    {
+      "name": "/buddy",
+      "description": "From December 15 through January 3 UTC, hatch or pick a virtual pet that sits beside the message box. Requires a Pro, Max, or Ultra plan. In the terminal, use Claude Code v2.1.347 or later and fullscreen mode",
+      "aliases": [],
+      "argsHint": null,
+      "category": "Built-in",
+      "availability": "conditional"
     },
     {
       "name": "/bug",
@@ -132,6 +154,16 @@
       "availability": "unknown"
     },
     {
+      "name": "/changelog",
+      "description": "Browse and search the release notes for each version. Requires Claude Code v2.1.345 or later. Alias: /release-notes",
+      "aliases": [
+        "/release-notes"
+      ],
+      "argsHint": null,
+      "category": "Built-in",
+      "availability": "conditional"
+    },
+    {
       "name": "/chrome",
       "description": "Configure Claude in Chrome settings",
       "aliases": [],
@@ -141,9 +173,17 @@
     },
     {
       "name": "/claude-api",
-      "description": "Skill. Load Claude API and Managed Agents reference material for your project's language. Also activates automatically when your code imports anthropic or @anthropic-ai/sdk. For what each subcommand does and the version it requires, see Work on Claude API projects",
+      "description": "Skill. Load Claude API and Managed Agents reference material for your project's language. For what each subcommand does and the version it requires, see Work on Claude API projects",
       "aliases": [],
       "argsHint": "[subcommand]",
+      "category": "Built-in",
+      "availability": "conditional"
+    },
+    {
+      "name": "/claude-approvals",
+      "description": "Skill. Edit, explain, or tune a Claude Approvals policy file or classifier. Requires Claude Code v2.1.331 or later and feature-flag fetching",
+      "aliases": [],
+      "argsHint": "[what to change or explain]",
       "category": "Built-in",
       "availability": "conditional"
     },
@@ -165,9 +205,9 @@
     },
     {
       "name": "/code-review",
-      "description": "Skill. Review the current diff, or a PR number, branch, or path you pass, for correctness bugs. Depending on your model and effort level, the review also covers cleanup opportunities. Pass --fix to have Claude apply the findings, --comment to post them on the GitHub PR or GitLab merge request, or ul",
+      "description": "Skill. Review the current diff, or a PR number, branch, or path you pass, for correctness bugs. Pass --fix to have Claude apply the findings, --comment to post them on the GitHub PR or GitLab merge request, or ultra to run a deep cloud review. See Review locally with /code-review for the effort leve",
       "aliases": [],
-      "argsHint": "[low|medium|high|xhigh|max|ultra] [--fix] [--comment] [--max-findings n|all|default] [pr#|branch|path]",
+      "argsHint": "[low|medium|high|xhigh|max|ultra] [--fix] [--comment] [--include-nits] [--include-pre-existing] …",
       "category": "Built-in",
       "availability": "unknown"
     },
@@ -254,30 +294,22 @@
       "availability": "unknown"
     },
     {
-      "name": "/design-login",
-      "description": "Authorize design-system access for /design-sync with your claude.ai account. Sign in with /design-login whenever /design-sync or /design consent tells you to. This sign-in is for the standalone Claude Design site at claude.ai/design, which closes by December 14, 2026; see Migrate from standalone Cla",
-      "aliases": [],
-      "argsHint": null,
-      "category": "Built-in",
-      "availability": "unknown"
-    },
-    {
       "name": "/design-sync",
-      "description": "Skill. Convert your repo's React design system and upload it to Claude Design, so designs it produces use your real components. Optionally name the design system, for example /design-sync Acme DS. A first-time sync verifies every component and can take a few hours on a large repo. Available on the A",
+      "description": "Skill. Publish your repo's React design system to claude.ai as a Design System artifact. Optionally name the design system, for example /design-sync Acme DS. Publishing an artifact requires Claude Code v2.1.329 or later and a session that meets the requirements. Otherwise, the sync stops. The comman",
       "aliases": [],
       "argsHint": "[hint]",
       "category": "Built-in",
-      "availability": "unknown"
+      "availability": "conditional"
     },
     {
       "name": "/desktop",
-      "description": "Continue the current session in the Claude Code Desktop app. Requires macOS or x64 Windows and a Claude subscription. Alias: /app",
+      "description": "Continue the current session in the Claude Code Desktop app. See the /desktop requirements for supported platforms, sign-ins, and their minimum versions. Alias: /app",
       "aliases": [
         "/app"
       ],
       "argsHint": null,
       "category": "Built-in",
-      "availability": "conditional"
+      "availability": "unknown"
     },
     {
       "name": "/diff",
@@ -304,6 +336,14 @@
       "availability": "conditional"
     },
     {
+      "name": "/eval-builder",
+      "description": "Skill. Test /code-review on your repository's past bugs and tune REVIEW.md from the results, or test a Claude Approvals custom classifier. Requires a Claude subscription sign-in, Claude Code v2.1.346 or later, and feature-flag fetching",
+      "aliases": [],
+      "argsHint": "[question]",
+      "category": "Built-in",
+      "availability": "conditional"
+    },
+    {
       "name": "/exit",
       "description": "Exit the CLI. In an attached background session, this detaches and the session keeps running. Alias: /quit",
       "aliases": [
@@ -323,7 +363,7 @@
     },
     {
       "name": "/fast",
-      "description": "Toggle fast mode on or off. Run it while Claude is responding and Claude Code toggles fast mode without waiting for the turn to end, though the running turn finishes at its original speed. Before v2.1.242, Claude Code decided from a feature flag it fetched from Anthropic whether to run the command m",
+      "description": "Toggle fast mode on or off, including while Claude is working. Availability in non-interactive mode with -p is limited; see Toggle fast mode",
       "aliases": [],
       "argsHint": "[on|off]",
       "category": "Built-in",
@@ -331,7 +371,7 @@
     },
     {
       "name": "/feedback",
-      "description": "Send product feedback about Claude Code. Opens the same dialog as /bug, with the same consent step, sending rules, and mid-turn behavior. In sessions with Claude-drafted feedback, /feedback with no argument opens the drafts queue instead, where you review, edit, send, or discard the drafts Claude qu",
+      "description": "Send product feedback about Claude Code. Opens the same dialog as /bug, with the same consent step, sending rules, and mid-turn behavior. For feedback drafts that Claude saved earlier, see SendFeedback tool behavior",
       "aliases": [],
       "argsHint": "[report]",
       "category": "Built-in",
@@ -347,11 +387,11 @@
     },
     {
       "name": "/focus",
-      "description": "Toggle the focus view, which shows only your last prompt, a one-line tool-call summary with edit diffstats, and the final response. The tool-call summary also counts the subagents launched in the turn and collapses completed background-task notifications into a single count. The selection persists a",
+      "description": "Toggle the focus view, which shows only your last prompt, a one-line tool-call summary with edit diffstats, and the final response. In the terminal, /focus requires fullscreen rendering and stays in effect across sessions; set viewMode in settings to override it. From a Remote Control client, /focus",
       "aliases": [],
       "argsHint": null,
       "category": "Built-in",
-      "availability": "unknown"
+      "availability": "conditional"
     },
     {
       "name": "/fork",
@@ -363,7 +403,7 @@
     },
     {
       "name": "/goal",
-      "description": "Set a goal: Claude keeps working across turns until the condition is met or the goal clears for another reason. With no argument, shows the current or most recently achieved goal. clear, stop, off, reset, none, or cancel removes an active goal early",
+      "description": "Set a goal: Claude keeps working across turns until the condition is met or the goal clears for another reason. With no argument, shows the current or most recently met goal. clear, stop, off, reset, none, or cancel removes an active goal early",
       "aliases": [],
       "argsHint": "[condition|clear]",
       "category": "Built-in",
@@ -487,7 +527,7 @@
       "name": "/mcp",
       "description": "Manage MCP server connections and OAuth authentication. Run with no argument to open the interactive list, or pass reconnect, enable, or disable with a server name or all to change connection state without opening it. reconnect all retries every server that failed or needs authentication. In non-int",
       "aliases": [],
-      "argsHint": "[reconnect (<server>|all)|enable|disable [<server>|all]]",
+      "argsHint": "[(reconnect|enable|disable) (<server>|all)]",
       "category": "Built-in",
       "availability": "unknown"
     },
@@ -519,6 +559,22 @@
       "availability": "unknown"
     },
     {
+      "name": "/motion",
+      "description": "Skill. Make a new animation from your brief as a Claude Motion artifact, for example /motion an explainer of how our deploy pipeline works. Available in local sessions in the Desktop app and in Anthropic-hosted cloud sessions, not in the terminal or IDE extensions. Requires Claude Code v2.1.323 or l",
+      "aliases": [],
+      "argsHint": "[brief]",
+      "category": "Built-in",
+      "availability": "conditional"
+    },
+    {
+      "name": "/notifications",
+      "description": "List this session's notifications, such as an expiring login or an MCP server that needs sign-in. Rolling out gradually, so check whether your / menu lists it. Requires Claude Code v2.1.348 or later",
+      "aliases": [],
+      "argsHint": null,
+      "category": "Built-in",
+      "availability": "conditional"
+    },
+    {
       "name": "/output-style",
       "description": "List output styles or switch to one, for example /output-style concise. See Change your output style. Requires Claude Code v2.1.269 or later",
       "aliases": [],
@@ -544,9 +600,9 @@
     },
     {
       "name": "/plan",
-      "description": "Enter plan mode directly from the prompt. Pass an optional description to enter plan mode and immediately start with that task, for example /plan fix the auth bug",
+      "description": "Have Claude write a plan before it starts the work, in plan mode or a sidebar. Pass an optional description to start with that task, for example /plan fix the auth bug. To open the session's plan in the sidebar or your editor, run /plan open in a local terminal session. When /plan open uses your edi",
       "aliases": [],
-      "argsHint": "[description]",
+      "argsHint": "[open|description]",
       "category": "Built-in",
       "availability": "unknown"
     },
@@ -576,11 +632,19 @@
     },
     {
       "name": "/privacy-settings",
-      "description": "View and update your privacy settings. Only available for Pro, Max, and Ultra plan subscribers",
+      "description": "View and update your privacy settings or get a link to them on claude.ai. Only available for Pro, Max, and Ultra plan subscribers",
       "aliases": [],
       "argsHint": null,
       "category": "Built-in",
       "availability": "unknown"
+    },
+    {
+      "name": "/project",
+      "description": "Set the claude.ai Project for this session's usage reports. Requires Claude Code v2.1.345 or later and feature-flag fetching. Available on Enterprise plans, depending on your organization's data and compliance setup. See Set the claude.ai Project for a session",
+      "aliases": [],
+      "argsHint": "[id|address|clear] [--save]",
+      "category": "Built-in",
+      "availability": "conditional"
     },
     {
       "name": "/radio",
@@ -601,14 +665,6 @@
     {
       "name": "/recap",
       "description": "Generate a one-line summary of the current session on demand. See Session recap for the automatic recap that appears after you've been away",
-      "aliases": [],
-      "argsHint": null,
-      "category": "Built-in",
-      "availability": "unknown"
-    },
-    {
-      "name": "/release-notes",
-      "description": "View the changelog in an interactive version picker. Select a specific version to see its release notes, or choose to show all versions. The notes appear in your transcript without entering the conversation Claude sees",
       "aliases": [],
       "argsHint": null,
       "category": "Built-in",
@@ -650,7 +706,7 @@
     },
     {
       "name": "/rename",
-      "description": "Rename the current session and show the name on the prompt bar. Without a name, auto-generates one from conversation history. Also available in non-interactive mode (-p). From every rename surface, including claude.ai and the desktop app, Claude Code replaces control and invisible characters in the",
+      "description": "Rename the current session and show the name on the prompt bar. Without a name, auto-generates one from conversation history. Also available in non-interactive mode (-p). Claude Code caps the name at 200 characters and replaces its control characters and most invisible characters with spaces. If tha",
       "aliases": [],
       "argsHint": "[name]",
       "category": "Built-in",
@@ -676,12 +732,12 @@
     },
     {
       "name": "/review",
-      "description": "Alias of /code-review: reviews the current diff, or a PR number, branch, or path you pass, such as /review 1234, and takes the same effort levels and flags. With no level given, the review reuses the last low through max level you typed; see Review locally with /code-review for the exact rules. For",
+      "description": "Alias of /code-review: reviews the current diff, or a PR number, branch, or path you pass, such as /review 1234, and takes the same effort levels and flags. For a deep cloud review, use /code-review ultra",
       "aliases": [
         "/code-review",
         "/review"
       ],
-      "argsHint": "[low|medium|high|xhigh|max|ultra] [--fix] [--comment] [--max-findings n|all|default] [pr#|branch|path]",
+      "argsHint": "[low|medium|high|xhigh|max|ultra] [--fix] [--comment] [--include-nits] [--include-pre-existing] …",
       "category": "Built-in",
       "availability": "unknown"
     },
@@ -763,6 +819,14 @@
       "availability": "unknown"
     },
     {
+      "name": "/ship",
+      "description": "Skill. Commit and push your work where /ship can, open a GitHub, GitLab, Bitbucket, or Azure DevOps pull request if your branch has none, then review the change. Claude then watches the pull request in this session and pushes fixes for review feedback and failing checks. /ship stop ends the watch. S",
+      "aliases": [],
+      "argsHint": "[level] [pr] [+bot]",
+      "category": "Built-in",
+      "availability": "unknown"
+    },
+    {
       "name": "/simplify",
       "description": "Skill. Review the changed code for cleanup opportunities and apply the fixes. Four review agents run in parallel, covering reuse of existing helpers, simplification, efficiency, and whether the change is at the right level of abstraction. The review doesn't look for correctness bugs. Use /code-revie",
       "aliases": [],
@@ -821,6 +885,14 @@
       "availability": "unknown"
     },
     {
+      "name": "/steward",
+      "description": "Skill. Watch your open pull request on GitHub, GitLab, Bitbucket, or Azure DevOps in this session and push fixes for review feedback and failing checks. Skips the review that /ship runs first. /steward stop ends the watch. See Watch without a review using /steward. If the command is missing, see Tro",
+      "aliases": [],
+      "argsHint": "[pr] [+bot]",
+      "category": "Built-in",
+      "availability": "unknown"
+    },
+    {
       "name": "/stickers",
       "description": "Check Claude Code sticker availability",
       "aliases": [],
@@ -843,6 +915,14 @@
       "argsHint": "<task>",
       "category": "Built-in",
       "availability": "unknown"
+    },
+    {
+      "name": "/tags",
+      "description": "Choose up to five of your admin's tags for this session's usage reports. Run /tags alone to pick from a list. Available on Enterprise plans, depending on your organization's data and compliance setup. Requires Claude Code v2.1.345 or later, a claude.ai sign-in, feature-flag fetching, and a tag with",
+      "aliases": [],
+      "argsHint": "[tag=value ...|clear]",
+      "category": "Built-in",
+      "availability": "conditional"
     },
     {
       "name": "/tasks",
@@ -955,6 +1035,14 @@
       "argsHint": null,
       "category": "Built-in",
       "availability": "unknown"
+    },
+    {
+      "name": "/whiteboard",
+      "description": "Skill. Make a new whiteboard from your brief as a Claude Whiteboards artifact, for example /whiteboard a service map of the checkout flow. Requires Claude Code v2.1.323 or later, a session where artifacts are available, and an account where the Whiteboards template is available. When your organizati",
+      "aliases": [],
+      "argsHint": "[brief]",
+      "category": "Built-in",
+      "availability": "conditional"
     },
     {
       "name": "/workflow-authoring",

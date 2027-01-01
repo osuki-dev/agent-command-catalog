@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { parseAntigravity, parseClaude, parseCodex, parseCommandTable, parseOpenCode, parseQoder, validateCatalog, parseFx } from "./catalog";
+import { parseAntigravity, parseClaude, parseCodex, parseCommandTable, parseGrok, parseOpenCode, parseQoder, validateCatalog, parseFx } from "./catalog";
 
 describe("official source collectors", () => {
   test("Claude skips removed commands and keeps aliases", () => {
@@ -16,6 +16,14 @@ describe("official source collectors", () => {
       { name: "/claude-api", argsHint: "[subcommand]" },
       { name: "/compact", argsHint: "[instructions]" },
     ]);
+  });
+
+  test("Claude compacts long multi-option hints within the catalog hint limit", () => {
+    const hint = "[low\\|medium\\|high\\|xhigh\\|max\\|ultra] [--fix] [--comment] [--include-nits] [--include-pre-existing] [--max-findings n\\|all\\|default] [pr#\\|branch\\|path]";
+    const markdown = `## All commands\n| Command | Purpose |\n| \`/code-review ${hint}\` | Review the current diff. |\n## Next\n`;
+    const [command] = parseClaude(markdown);
+    expect(command!.argsHint).toBe("[low|medium|high|xhigh|max|ultra] [--fix] [--comment] [--include-nits] [--include-pre-existing] …");
+    expect(command!.argsHint!.length).toBeLessThanOrEqual(120);
   });
 
   test("Claude keeps the primary command when a later row describes its subcommands", () => {
@@ -155,6 +163,32 @@ ${rows}
       expect.objectContaining({ description: "Run workers.", argsHint: "<task>" }),
     ]);
     expect(commands).toHaveLength(21);
+  });
+
+  test("Grok Build tables keep aliases in the command cell and skip subcommand docs", () => {
+    const rows = Array.from({ length: 19 }, (_, index) => `| \`/example-${index}\` | Example ${index}. |`).join("\n");
+    const markdown = [
+      "# Modes and commands",
+      "## Core TUI commands",
+      "| Command | What it does |",
+      rows,
+      "| `/quit` (alias `/exit`) | Quit the application |",
+      "| `/rename <title>` (alias `/title`) | Rename the current session |",
+      "| `/login`, `/logout` | Sign in, or sign out. |",
+      "## Shell-provided commands",
+      "| `/goal <objective>` | Start a goal. |",
+      "## Goals",
+      "### Commands",
+      "| `/goal <objective>` | Start a goal. |",
+      "| `/goal pause` | Pause the goal. |",
+    ].join("\n");
+    const commands = parseGrok(markdown);
+    expect(commands.find((command) => command.name === "/quit")).toMatchObject({ aliases: ["/exit"], argsHint: null, category: "Core TUI commands" });
+    expect(commands.find((command) => command.name === "/rename")).toMatchObject({ aliases: ["/title"], argsHint: "<title>" });
+    expect(commands.find((command) => command.name === "/logout")).toMatchObject({ description: "Sign in, or sign out." });
+    expect(commands.filter((command) => command.name === "/goal")).toEqual([
+      expect.objectContaining({ argsHint: "<objective>", category: "Shell-provided commands" }),
+    ]);
   });
 });
 

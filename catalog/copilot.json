@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "agent": "copilot",
-  "version": "1.0.114",
+  "version": "1.0.129",
   "source": {
     "kind": "current-official-docs",
     "url": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference.md",
     "revision": null,
-    "sha256": "6503a7b15f729665b072df3cd343d4b2b76f3ebd757b791dd4edc76e652cdd8c"
+    "sha256": "64f38b2b034a0e6984074057137c530710418d809cb4ab0ae7f1d0d50493826e"
   },
   "commands": [
     {
@@ -165,9 +165,9 @@
     },
     {
       "name": "/config",
-      "description": "Open the settings dialog, open it focused on a specific setting (KEY), set a setting inline (KEY VALUE), or display a setting's current value (show KEY). show masks secret-named values (for example, tokens or API keys nested under a setting) instead of printing them in clear text. The dialog shows U",
+      "description": "With no arguments, open the same dashboard as /settings. In local sessions, NAME opens an area only if it is not also a setting name. For example, /config mcp opens MCP servers, but /config sandbox prints the current settings instead. /config model and /config theme open dedicated pickers. /config a",
       "aliases": [],
-      "argsHint": "[--repo|--local] [show KEY|KEY|KEY VALUE]",
+      "argsHint": "[NAME]",
       "category": "Slash commands in the interactive interface",
       "availability": "unknown"
     },
@@ -647,9 +647,9 @@
     },
     {
       "name": "/settings",
-      "description": "Open the settings dialog, open it focused on a specific setting (KEY), set a setting inline (KEY VALUE), or display a setting's current value (show KEY). show masks secret-named values (for example, tokens or API keys nested under a setting) instead of printing them in clear text. The dialog shows U",
+      "description": "With no arguments, open the configuration dashboard in a local session, or a standalone settings editor in a remote session. The dashboard groups settings and resources by area and provides global search. Settings lists use User by default. Where supported, choose Repo or Repo (local) to view and ed",
       "aliases": [],
-      "argsHint": "[--repo|--local] [show KEY|KEY|KEY VALUE]",
+      "argsHint": "[KEY|KEY VALUE|show KEY|unset KEY]",
       "category": "Slash commands in the interactive interface",
       "availability": "unknown"
     },
