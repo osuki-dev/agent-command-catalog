@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "agent": "codex-cli",
-  "version": "0.171.0",
+  "version": "0.180.0",
   "source": {
     "kind": "tagged-source",
-    "url": "https://raw.githubusercontent.com/openai/codex/rust-v0.171.0/codex-rs/tui/src/slash_command.rs",
-    "revision": "rust-v0.171.0",
-    "sha256": "98f0dfa124c8e985c80797eefb65787ff27018063e5eae87e93c31fffddc4529"
+    "url": "https://raw.githubusercontent.com/openai/codex/rust-v0.180.0/codex-rs/tui/src/slash_command.rs",
+    "revision": "rust-v0.180.0",
+    "sha256": "33a1cdc9384606be13cb22b35155d52c820bab8751e61cbfa37973bfae0b69e5"
   },
   "commands": [
     {
@@ -132,6 +132,14 @@
     {
       "name": "/diff",
       "description": "show git diff (including untracked files)",
+      "aliases": [],
+      "argsHint": null,
+      "category": "TUI",
+      "availability": "default"
+    },
+    {
+      "name": "/dot",
+      "description": "open your Dot conversation",
       "aliases": [],
       "argsHint": null,
       "category": "TUI",
@@ -276,6 +284,14 @@
     {
       "name": "/permissions",
       "description": "choose what Codex is allowed to do",
+      "aliases": [],
+      "argsHint": null,
+      "category": "TUI",
+      "availability": "default"
+    },
+    {
+      "name": "/persistent",
+      "description": "enable persistent mode",
       "aliases": [],
       "argsHint": null,
       "category": "TUI",
@@ -475,7 +491,7 @@
     },
     {
       "name": "/usage",
-      "description": "view account usage or use a usage limit reset",
+      "description": "view ChatGPT account analytics",
       "aliases": [],
       "argsHint": null,
       "category": "TUI",

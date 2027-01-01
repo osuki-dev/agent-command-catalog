@@ -13,7 +13,7 @@ A small catalog of built-in slash commands for coding agents. Each agent has **o
 | Factory Droid | [`droid.json`](catalog/droid.json) | [CLI reference](https://docs.factory.ai/droid-cli/cli-reference) |
 | Kilo CLI | [`kilo.json`](catalog/kilo.json) | [CLI reference](https://github.com/Kilo-Org/kilocode/blob/main/packages/kilo-docs/pages/code-with-ai/platforms/cli.md) |
 | Qwen Code | [`qwen.json`](catalog/qwen.json) | [Commands reference](https://github.com/QwenLM/qwen-code/blob/main/docs/users/features/commands.md) |
-| Cursor CLI | [`cursor.json`](catalog/cursor.json) | [Slash-command reference](https://cursor.com/docs/cli/reference/slash-commands) |
+| Cursor CLI (now Grok Build) | [`cursor.json`](catalog/cursor.json) | [Modes and commands](https://docs.grok.com/build/modes-and-commands) |
 | Antigravity CLI | [`antigravity-cli.json`](catalog/antigravity-cli.json) | [CLI reference](https://antigravity.google/docs/cli/reference/) |
 | fx | [`fx.json`](catalog/fx.json) | [Slash-command reference](https://fx.sh/docs/using-fx/slash-commands) |
 

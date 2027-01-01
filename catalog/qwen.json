@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "agent": "qwen",
-  "version": "0.28.4",
+  "version": "0.36.0",
   "source": {
     "kind": "current-official-docs",
     "url": "https://raw.githubusercontent.com/QwenLM/qwen-code/main/docs/users/features/commands.md",
     "revision": null,
-    "sha256": "5eafae4484c06685265c8804872aa604dedb90f2fa8bb9523bcf2c155e8cd94d"
+    "sha256": "2ab20a484957c649b4c8a981b4893db05be842132f3ea952c61245dc9314cae6"
   },
   "commands": [
     {
@@ -435,7 +435,7 @@
     },
     {
       "name": "/pr",
-      "description": "Bind a GitHub pull request to this session",
+      "description": "Bind or unbind a GitHub pull request on this session",
       "aliases": [],
       "argsHint": null,
       "category": "Session and Project Management",
